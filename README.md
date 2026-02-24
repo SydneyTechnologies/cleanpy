@@ -10,24 +10,24 @@ It answers three questions in one run:
 ## Quick start
 
 ```bash
-pip install -e .
-cleanpy
+poetry install
+poetry run cleanpy
 ```
 
 ## Commands
 
 ```bash
 # Dry run (default)
-cleanpy
+poetry run cleanpy
 
 # Apply auto-safe symlink removals (asks for confirmation)
-cleanpy --apply
+poetry run cleanpy --apply
 
 # Apply without prompt
-cleanpy --apply --yes
+poetry run cleanpy --apply --yes
 
 # Machine-readable output
-cleanpy --json
+poetry run cleanpy --json
 ```
 
 ## Example output
@@ -35,7 +35,7 @@ cleanpy --json
 ### Dry run
 
 ```text
-$ cleanpy
+$ poetry run cleanpy
 cleanpy architecture-aware Python cleanup
 Host architecture: arm64
 Rosetta translated shell: no
@@ -57,13 +57,13 @@ Install after cleanup
 - 3.12 -> brew install python@3.12
   Reason: Referenced by project files but missing after cleanup.
 
-Run cleanpy --apply to apply safe symlink removals.
+Run poetry run cleanpy --apply to apply safe symlink removals.
 ```
 
 ### Apply mode
 
 ```text
-$ cleanpy --apply --yes
+$ poetry run cleanpy --apply --yes
 ...
 Applied removals: 1
   - /usr/local/bin/python3
